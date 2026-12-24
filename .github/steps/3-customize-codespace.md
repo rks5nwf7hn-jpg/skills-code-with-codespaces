@@ -92,16 +92,17 @@ The Dev Container specification provides multiple locations to run [lifecycle sc
    #!/bin/bash
 
    sudo apt-get update
-   sudo apt-get install sl
-   echo "export PATH=\$PATH:/usr/games" >> ~/.bashrc
-   echo "export PATH=\$PATH:/usr/games" >> ~/.zshrc
+   sudo apt-get install -y sl
    ```
 
 1. Navigate to and open the `.devcontainer/devcontainer.json` file.
 
-1. Create the `postCreateCommand` entry at the same level (_top level_) as `features`, and `customizations`.
+1. Add the `remoteEnv` and `postCreateCommand` entries at the same level (_top level_) as `features` and `customizations`. The `remoteEnv` entry adds `/usr/games` to the PATH used by VS Code terminals, where the `sl` package installs its command.
 
    ```json
+   "remoteEnv": {
+      "PATH": "${containerEnv:PATH}:/usr/games"
+   },
    "postCreateCommand": ".devcontainer/postCreate.sh"
    ```
 
@@ -119,6 +120,8 @@ The Dev Container specification provides multiple locations to run [lifecycle sc
    <img width="350" alt="rebuild codespace command" src="https://github.com/rks5nwf7hn-jpg/skills-code-with-codespaces/blob/main/.github/images/rebuild-codespace-command.png?raw=true"/>
 
 1. Wait a few minutes for the Codespace to rebuild and VS Code to reconnect.
+
+1. Open a new terminal after the rebuild so it receives the updated PATH.
 
 1. With the customizations committed, Mona will begin checking your work. Give her a moment to provide feedback and the next learning steps.
 

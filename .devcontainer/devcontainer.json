@@ -1,6 +1,9 @@
 {
   "name": "Codespaces",
   "image": "mcr.microsoft.com/devcontainers/base:debian",
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/usr/games"
+  },
   "features": {
     "ghcr.io/devcontainers/features/python:1": {
       "installTools": true,
